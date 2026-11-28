@@ -120,9 +120,6 @@
         I started URSim in Terminal 1, then powered on the UR10e and opened written program in PolyScope. After launching the UR ROS2 driver in Terminal 2, I pressed <strong>Play</strong> in PolyScope to start the External Control program.
       </p>
 
-      <p>
-
-      </p>
      </details>
 
 
@@ -144,7 +141,7 @@
         <figcaption>Initial UR10e joint positions reported by ROS 2 in radians.</figcaption>
       </figure>
 
-      <figure class="content-figure large-image">
+      <figure class="content-figure medium-image">
         <img
           src="./images/ur10e-initial-joint-positions-polyscope.png"
           alt="Simulated UR10e pose in PolyScope with all six joint angles shown in degrees"
@@ -255,7 +252,7 @@
         To return to the initial pose, change the shoulder target from <code>-1.2035</code> to <code>-1.7271</code> rad in the <code>positions</code> array and send the goal again.
       </p>
 
-      <figure class="content-figure large-image">
+      <figure class="content-figure medium-image">
         <video controls playsinline preload="metadata" width="720">
           <source
           src="./videos/ur10e-shoulder-trajectory-ros2-cli.mp4"
