@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROS2/UR10e Integration</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="/notes/">Notes</a>
+    <a href="/ai-experiments/">AI Experiments</a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>01. UR10e Integration</h1>
+  </header>
+
+  <main class="project-ros">
+    
+    <!--00. Overview -->
+    <details id="problem" class="project-section" open>
+      <summary>00. Overview</summary>
+      <p>
+        The goal of this project is to connect a simulated UR10e in URsim using ROS2 Jazzy.
+        I'll send joint movement command from ROS 2 and observe the robot's motion in PolyScope.
+      </p>
+    </details>
+
+
+    <!-- 01. System Setup  -->
+    <details id="setup" class="project-section">
+      <summary>01. System Setup</summary>
+      <p>
+        I run ROS2 Jazzy on Ubuntu 24.04 and simulate a UR10e in URSim using Docker.
+        The Universal Robot 2 Driver connects ROS2 to the simulated robot controller.
+      </p>
+
+      <ul>
+        <li><strong>Host OS:</strong> Ubuntu 24.04</li>
+        <li><strong>ROS distribution:</strong> ROS2 Jazzy</li>
+        <li><strong>Robot model:</strong> UR10e</li>
+        <li><strong>Simulator:</strong> URSim 5.26.3 running in Docker</li>
+        <li><strong>Robot driver:</strong> Universal Robots ROS 2 Driver</li>
+        <li><strong>Visualization:</strong> PolyScope and RViz</li>
+      </ul>
+    </details>
+
+
+    <!-- 02. Integration Plan -->
+    <details id="planning" class="project-section">
+      <summary>02. Integration Plan</summary>
+      <p>
+        I'll connect ROS2 Jazzy to URsim the Universal Robots ROS2 driver.
+        First, I'll verify that ROS2 receives joint positions from the simulated UR10e.
+        Then I'll send a joint movement command from ROS 2 and observe the motion in PolyScope.
+      </p>
+    </details>
+
+
+    <!-- 03. Implementation-->
+     <details id="implementation" class="project-section">
+      <summary>03. Implementation</summary>
+      <p>
+        I use three terminals for setup.
+        In the first, I start URSim in Docker. In the second, I launch the UR ROS2 driver. In the third, I run ROS2 command to check joint states and send motion commands.
+      </p>
+
+      <table class="table terminal-table">
+        <thead>
+          <tr>
+            <th scope="col">Terminal</th>
+            <th scope="col">Role</th>
+            <th scope="col">Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Terminal 1</td>
+            <td>Start the UR10e simulator</td>
+            <td>
+              <code>source /opt/ros/jazzy/setup.bash</code><br>
+              <code>ros2 run ur_client_library start_ursim.sh -m ur10e</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Terminal 2</td>
+            <td>Launch the ROS2 driver and connect to URSim</td>
+            <td>
+              <code>source /opt/ros/jazzy/setup.bash</code><br>
+              <code>ros2 launch ur_robot_driver ur_control.launch.py \</code><br>
+              <code>ur_type:=ur10e \</code><br>
+              <code>robot_ip:=192.168.56.101</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Terminal 3</td>
+            <td>Check the robot program status and read joint states</td>
+            <td>
+              <code>source /opt/ros/jazzy/setup.bash</code><br>
+              <code>ros2 topic echo /io_and_status_controller/robot_program_running --once</code><br>
+              <code>ros2 topic echo /joint_states --once </code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        In PolyScope, I created a robot program with an External Control and set the Host IP to <code>192.168.56.1</code>, the address of the host running the UR ROS2 driver.
+      </p>
+
+      <p>
+        I started URSim in Terminal 1, then powered on the UR10e and opened written program in PolyScope. After launching the UR ROS2 driver in Terminal 2, I pressed <strong>Play</strong> in PolyScope to start the External Control program.
+      </p>
+
+      <p>
+
+      </p>
+     </details>
+
+
+    <!-- 04. Testing & Debugging -->
+    <details id="testing" class="project-section">
+      <summary>04. Testing & Debugging</summary>
+      <p>
+        ROS2 received <code>JointState</code> message containing the positions, velocities, and efforts of all six UR10e joints.
+        The values in each array follow the order of the <code>name</code> field.
+        For example, <code>wrist_3_joint</code> was at -0.031 rad
+      </p>
+
+      <figure class="content-figure medium-image">
+        <img
+          src="./images/ur10e-initial-joint-states-terminal.png"
+          alt="ROS 2 terminal output showing the six initial UR10e joint angles in radians"
+          loading="lazy"
+        >
+        <figcaption>Initial UR10e joint positions reported by ROS 2 in radians.</figcaption>
+      </figure>
+
+      <figure class="content-figure large-image">
+        <img
+          src="./images/ur10e-initial-joint-positions-polyscope.png"
+          alt="Simulated UR10e pose in PolyScope with all six joint angles shown in degrees"
+          loading="lazy"
+        >
+        <figcaption>The same UR10e pose in PolyScope, with joint angles shown in degrees.</figcaption>
+      </figure>
+
+      <p>
+        ROS 2 reports joint angles in radians, while PolyScope displays them in degrees.
+        For the comparison below, I converted the ROS 2 radian values to degrees using the following equation.
+        <span class="inline-equation">θ<sub>deg</sub> = θ<sub>rad</sub> × (180 / π)</span>
+      </p>
+
+
+      <div class="table-scroll">
+        <table class="content-table">
+          <caption>Initial UR10e joint positions in ROS 2 and PolyScope</caption>
+          <thead>
+            <tr>
+              <th scope="col">Joint</th>
+              <th scope="col">ROS 2 (rad)</th>
+              <th scope="col">ROS 2 converted (°)</th>
+              <th scope="col">PolyScope (°)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Base (J1)</th>
+              <td>-1.6007</td>
+              <td>-91.71</td>
+              <td>-91.71</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Shoulder (J2)</th>
+              <td>-1.7271</td>
+              <td>-98.96</td>
+              <td>-98.96</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Elbow (J3)</th>
+              <td>-2.2030</td>
+              <td>-126.22</td>
+              <td>-126.22</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Wrist 1 (J4)</th>
+              <td>-0.8080</td>
+              <td>-46.29</td>
+              <td>-46.29</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Wrist 2 (J5)</th>
+              <td>1.5951</td>
+              <td>91.39</td>
+              <td>91.39</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Wrist 3 (J6)</th>
+              <td>-0.0310</td>
+              <td>-1.78</td>
+              <td>-1.78</td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+      <p>
+        After confirming that the joint positions reported by ROS 2 matched those displayed in PolyScope, I used the ROS2 CLI to command a +30° rotation of the shoulder joint (J2).
+        I set the target to -1.2035 rad (-68.96°), up from the initial position of -1.7271 rad (-98.96°).
+        The other five joints were commanded to hold their initial positions.
+      </p>
+      
+      <p>
+        <code>ros2 action send_goal \</code><br>
+        <code>/scaled_joint_trajectory_controller/follow_joint_trajectory \</code><br>
+        <code>control_msgs/action/FollowJointTrajectory \</code><br>
+        <code>"{trajectory: {</code><br>
+        <code>joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint],</code><br>
+        <code>points: [{</code><br>
+        <code>positions: [-1.6007, -1.2035, -2.2030, -0.8080, 1.5951, -0.0310],</code><br>
+        <code>time_from_start: {sec: 3, nanosec: 0}</code><br>
+        <code>}]</code><br>
+        <code>}}"</code><br>
+      </p>
+
+      <p>
+        <code>-ros2 action send_goal \</code><br>
+        This command sends a goal from the ROS 2 CLI to an action server. The trailing backslash continues the command on the next line.<br><br>
+        <code>-scaled_joint_trajectory_controller/follow_joint_trajectory \</code><br>
+        This line specifies the action name. The ROS 2 CLI sends the goal to the action server at this name.<br><br>
+        <code>-control_msgs/action/FollowJointTrajectory \</code> <br>
+        This line specifies the action type, which defines the structure of the goal, feedback, and result messages.<br><br>
+        <code>-"{trajectory: { ······ }}</code><br>
+          The remaining lines contain the goal message in YAML.
+        The goal specifies the joint names, their target angles in radians, and when to reach those angles relative to the start of the trajectory.
+      </p>
+
+      <p>
+        ※ The <code>positions</code> field specifies absolute joint angles.
+        Running the same command again sends the same target, so it does not rotate the shoulder by another 30°.
+        To return to the initial pose, change the shoulder target from <code>-1.2035</code> to <code>-1.7271</code> rad in the <code>positions</code> array and send the goal again.
+      </p>
+
+      <figure class="content-figure large-image">
+        <video controls playsinline preload="metadata" width="720">
+          <source
+          src="./videos/ur10e-shoulder-trajectory-ros2-cli.mp4"
+          type="video/mp4"
+          >
+        </video>
+        
+        <figcaption>
+          The simulated UR10e shoulder joint (J2) moves from −98.96° to −68.96° in PolyScope.<br>
+          The ROS 2 action returns <code>SUCCEEDED</code>.
+        </figcaption>
+      </figure>
+
+      <p>
+        The ROS 2 action returned <code>SUCCEEDED</code>.
+        After the move, <code>/joint_states</code> reported a shoulder angle of −1.2035 rad, matching the commanded target.
+        PolyScope displayed −68.96°, a 30.00° increase from the initial angle of −98.96°.
+        The other five joints finished at their initial angles to the displayed precision.
+      </p>
+
+      <figure class="content-figure medium-image">
+        <img
+          src="./images/ur10e-after-joint-states-terminal.png"
+          alt="ROS 2 terminal output showing all six UR10e joint angles in radians after the move"
+          loading="lazy"
+        >
+        <figcaption>After the move, ROS 2 reported a shoulder joint (J2) angle of −1.2035 rad.</figcaption>
+      </figure>
+
+
+      <figure class="content-figure large-image">
+        <img
+          src="./images/ur10e-after-joint-positions-polyscope.png"
+          alt="Simulated UR10e pose in PolyScope with all six joint angles shown in degrees"
+          loading="lazy"
+        >
+        <figcaption>Final UR10e pose in PolyScope, with the shoulder joint (J2) at −68.96°.</figcaption>
+      </figure>
+
+
+    </details>
+
+
+    <!-- 05. Results -->
+    <details id="results" class="project-section">
+      <summary>05. Results</summary>
+      <p>
+        I verified joint position feedback and trajectory control between ROS 2 Jazzy and the simulated UR10e in URSim.
+        All six initial joint angles reported by <code>/joint_states</code> matched the PolyScope readings to two decimal place after conversion to degrees.
+        In the motion test, the ROS 2 CLI commanded a +30° rotation of the shoulder joint (J2).
+        The action returned <code>SUCCEEDED</code>, and the final joint feedback matched the target of -1.2035 rad(-68.96°).
+        The other five joints finished at their initial angles to the displayed precision.
+      </p>
+      
+      <p>
+        I plan to use this ROS 2 and URsim setup to test additional motion and control logic on the simulated UR10e.
+      </p>
+    </details>

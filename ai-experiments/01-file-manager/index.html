@@ -20,7 +20,7 @@
 
   <!-- Header -->
   <header>
-    <h1>01. File Manager (starts from: 26/11/16~ )</h1>
+    <h1>01. File Manager</h1>
   </header>
   
   <main class="ai-page">
@@ -59,7 +59,56 @@
     <details id="planning" class="experiment-section">
       <summary>02. Planning &amp; Design - How did I approach the problem?</summary>
       <p>
+        <em>
+          I plan to document the project requirements and design in a Markdown (.md) file in as much detail as possible.
+          My ultimate goal is to provide the blueprint and let AI handle the implementation.
+        </em>
+      </p>
 
+      <p>
+        First, I created a <em><b>requirements.md</b></em> to define the application's functions and constraints.
+        My highest priority is minimizing system resource usage to avoid interfering with primary version application.
+      </p>
+
+      <p>
+        <a href="https://github.com/wjeong7/wjeong7.github.io/blob/main/ai-experiments/01-file-manager/requirements.md"
+        target="_blank" rel="noopener noreferrer">
+        Original Requirement →
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/wjeong7/wjeong7.github.io/blob/main/ai-experiments/01-file-manager/requirements.md"
+        target="_blank" rel="noopener noreferrer">
+        AI Original Requirement →
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/wjeong7/wjeong7.github.io/blob/main/ai-experiments/01-file-manager/design.md"
+        target="_blank" rel="noopener noreferrer">
+        View Design →
+        </a>
+      </p>
+    </details>
+
+    <!-- 02.1. Change in Approach-->
+    <details id="change-in-approach" class="experiment-section">
+      <summary>02.1 Change in Approach - Why did I change my plans </summary>
+      <p>
+        My original plan was to write <code>requirements.md</code> myself, used it to build the first version in Python, and then ask AI to build a Rust version using the same requirements.
+        When I used Claude Code in Linux terminal to draft <code>design.md</code>, Claude pointed out several places where the requirements were unclear.
+        It asked me how I wanted the app to behave in those cases, and we (me and Claude) revised the requirements together as we worked through the design.
+      </p>
+
+      <p>
+        After reviewing the revised <code>requirements.md</code> and <code>design.md</code>, I realized that with my current programming skills,
+        I couldn't build anything on my own that would anywhere close to what AI could build from the same requirements. 
+      </p>
+
+      <p>
+        From this point, I'll have AI write all the applications code while I make the design decisions and test the app.
+        I'll also track the tokens used during the build and estimate what that usage would cost at the published API rates for the mode I use.
       </p>
     </details>
 
