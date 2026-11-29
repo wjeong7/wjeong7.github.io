@@ -26,7 +26,7 @@
   <main class="project-ros">
     
     <!--00. Overview -->
-    <details id="problem" class="project-section" open>
+    <details id="overview" class="project-section" open>
       <summary>00. Overview</summary>
       <p>
         The goal of this project is to connect a simulated UR10e in URsim using ROS2 Jazzy.
@@ -36,7 +36,7 @@
 
 
     <!-- 01. System Setup  -->
-    <details id="setup" class="project-section">
+    <details id="setup" class="project-section" open>
       <summary>01. System Setup</summary>
       <p>
         I run ROS2 Jazzy on Ubuntu 24.04 and simulate a UR10e in URSim using Docker.
@@ -55,7 +55,7 @@
 
 
     <!-- 02. Integration Plan -->
-    <details id="planning" class="project-section">
+    <details id="planning" class="project-section" open>
       <summary>02. Integration Plan</summary>
       <p>
         I'll connect ROS2 Jazzy to URsim the Universal Robots ROS2 driver.
@@ -66,7 +66,7 @@
 
 
     <!-- 03. Implementation-->
-     <details id="implementation" class="project-section">
+     <details id="implementation" class="project-section" open>
       <summary>03. Implementation</summary>
       <p>
         I use three terminals for setup.
@@ -124,7 +124,7 @@
 
 
     <!-- 04. Testing & Debugging -->
-    <details id="testing" class="project-section">
+    <details id="testing" class="project-section" open>
       <summary>04. Testing & Debugging</summary>
       <p>
         ROS2 received <code>JointState</code> message containing the positions, velocities, and efforts of all six UR10e joints.
@@ -297,7 +297,7 @@
 
 
     <!-- 05. Results -->
-    <details id="results" class="project-section">
+    <details id="results" class="project-section" open>
       <summary>05. Results</summary>
       <p>
         I verified joint position feedback and trajectory control between ROS 2 Jazzy and the simulated UR10e in URSim.
@@ -311,3 +311,6 @@
         I plan to use this ROS 2 and URsim setup to test additional motion and control logic on the simulated UR10e.
       </p>
     </details>
+  </main>
+</body>
+</html>

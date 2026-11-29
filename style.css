@@ -32,6 +32,19 @@ nav a {
   color: #333;
 }
 
+/* Mobile */
+@media (max-width: 480px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  nav a[href="/ai-experiments/"] {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
 
 /* ========================================
    03. Header
