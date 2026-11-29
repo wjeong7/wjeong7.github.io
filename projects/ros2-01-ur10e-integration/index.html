@@ -29,7 +29,7 @@
     <details id="overview" class="project-section" open>
       <summary>00. Overview</summary>
       <p>
-        The goal of this project is to connect a simulated UR10e in URsim using ROS2 Jazzy.
+        The goal of this project is to connect a simulated UR10e in URsim using ROS 2 Jazzy.
         I'll send joint movement command from ROS 2 and observe the robot's motion in PolyScope.
       </p>
     </details>
@@ -39,13 +39,13 @@
     <details id="setup" class="project-section" open>
       <summary>01. System Setup</summary>
       <p>
-        I run ROS2 Jazzy on Ubuntu 24.04 and simulate a UR10e in URSim using Docker.
+        I run ROS 2 Jazzy on Ubuntu 24.04 and simulate a UR10e in URSim using Docker.
         The Universal Robot 2 Driver connects ROS2 to the simulated robot controller.
       </p>
 
       <ul>
         <li><strong>Host OS:</strong> Ubuntu 24.04</li>
-        <li><strong>ROS distribution:</strong> ROS2 Jazzy</li>
+        <li><strong>ROS distribution:</strong> ROS 2 Jazzy</li>
         <li><strong>Robot model:</strong> UR10e</li>
         <li><strong>Simulator:</strong> URSim 5.26.3 running in Docker</li>
         <li><strong>Robot driver:</strong> Universal Robots ROS 2 Driver</li>
@@ -58,8 +58,8 @@
     <details id="planning" class="project-section" open>
       <summary>02. Integration Plan</summary>
       <p>
-        I'll connect ROS2 Jazzy to URsim the Universal Robots ROS2 driver.
-        First, I'll verify that ROS2 receives joint positions from the simulated UR10e.
+        I'll connect ROS 2 Jazzy to URsim the Universal Robots ROS 2 driver.
+        First, I'll verify that ROS 2 receives joint positions from the simulated UR10e.
         Then I'll send a joint movement command from ROS 2 and observe the motion in PolyScope.
       </p>
     </details>
@@ -70,7 +70,9 @@
       <summary>03. Implementation</summary>
       <p>
         I use three terminals for setup.
-        In the first, I start URSim in Docker. In the second, I launch the UR ROS2 driver. In the third, I run ROS2 command to check joint states and send motion commands.
+        In the first, I start URSim in Docker. 
+        In the second, I launch the UR ROS 2 driver.
+        In the third, I run ROS 2 command to check joint states and send motion commands.
       </p>
 
       <table class="table terminal-table">
@@ -92,7 +94,7 @@
           </tr>
           <tr>
             <td>Terminal 2</td>
-            <td>Launch the ROS2 driver and connect to URSim</td>
+            <td>Launch the ROS 2 driver and connect to URSim</td>
             <td>
               <code>source /opt/ros/jazzy/setup.bash</code><br>
               <code>ros2 launch ur_robot_driver ur_control.launch.py \</code><br>
@@ -113,11 +115,12 @@
       </table>
 
       <p>
-        In PolyScope, I created a robot program with an External Control and set the Host IP to <code>192.168.56.1</code>, the address of the host running the UR ROS2 driver.
+        In PolyScope, I created a robot program with an External Control and set the Host IP to <code>192.168.56.1</code>,the address of the host running the UR ROS 2 driver.
       </p>
 
       <p>
-        I started URSim in Terminal 1, then powered on the UR10e and opened written program in PolyScope. After launching the UR ROS2 driver in Terminal 2, I pressed <strong>Play</strong> in PolyScope to start the External Control program.
+        I started URSim in Terminal 1, then powered on the UR10e and opened written program in PolyScope.
+        After launching the UR ROS 2 driver in Terminal 2, I pressed <strong>Play</strong> in PolyScope to start the External Control program.
       </p>
 
      </details>
@@ -216,7 +219,8 @@
       </div>
 
       <p>
-        After confirming that the joint positions reported by ROS 2 matched those displayed in PolyScope, I used the ROS2 CLI to command a +30° rotation of the shoulder joint (J2).
+        After confirming that the joint positions reported by ROS 2 matched those displayed in PolyScope,
+        I used the ROS 2 CLI to command a +30° rotation of the shoulder joint (J2).
         I set the target to -1.2035 rad (-68.96°), up from the initial position of -1.7271 rad (-98.96°).
         The other five joints were commanded to hold their initial positions.
       </p>
@@ -235,13 +239,13 @@
       </p>
 
       <p>
-        <code>-ros2 action send_goal \</code><br>
+        <code>ros2 action send_goal \</code><br>
         This command sends a goal from the ROS 2 CLI to an action server. The trailing backslash continues the command on the next line.<br><br>
-        <code>-scaled_joint_trajectory_controller/follow_joint_trajectory \</code><br>
+        <code>scaled_joint_trajectory_controller/follow_joint_trajectory \</code><br>
         This line specifies the action name. The ROS 2 CLI sends the goal to the action server at this name.<br><br>
-        <code>-control_msgs/action/FollowJointTrajectory \</code> <br>
+        <code>control_msgs/action/FollowJointTrajectory \</code> <br>
         This line specifies the action type, which defines the structure of the goal, feedback, and result messages.<br><br>
-        <code>-"{trajectory: { ······ }}</code><br>
+        <code>"{trajectory: { ······ }}</code><br>
           The remaining lines contain the goal message in YAML.
         The goal specifies the joint names, their target angles in radians, and when to reach those angles relative to the start of the trajectory.
       </p>
