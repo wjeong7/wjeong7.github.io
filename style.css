@@ -37,10 +37,11 @@ nav a {
   nav {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 16px;
+    gap: 8px 12px;
+    padding-inline: 0;
   }
 
-  nav a[href="/ai-experiments/"] {
+  nav a[href="/"] {
     flex-basis: 100%;
     text-align: center;
   }
