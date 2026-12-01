@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROS2/UR10e Integration</title>
+  <title>ROS 2/UR10e Integration</title>
 
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -40,7 +40,7 @@
       <summary>01. System Setup</summary>
       <p>
         I run ROS 2 Jazzy on Ubuntu 24.04 and simulate a UR10e in URSim using Docker.
-        The Universal Robot 2 Driver connects ROS2 to the simulated robot controller.
+        The Universal Robot 2 Driver connects ROS 2 to the simulated robot controller.
       </p>
 
       <ul>
@@ -130,7 +130,7 @@
     <details id="testing" class="project-section" open>
       <summary>04. Testing & Debugging</summary>
       <p>
-        ROS2 received <code>JointState</code> message containing the positions, velocities, and efforts of all six UR10e joints.
+        ROS 2 received <code>JointState</code> message containing the positions, velocities, and efforts of all six UR10e joints.
         The values in each array follow the order of the <code>name</code> field.
         For example, <code>wrist_3_joint</code> was at -0.031 rad
       </p>
