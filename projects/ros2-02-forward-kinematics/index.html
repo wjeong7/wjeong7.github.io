@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROS 2/UR10e Integration</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="/notes/">Notes</a>
+    <a href="/ai-experiments/">AI Experiments</a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>01. UR10e Forward Kinematics</h1>
+  </header>
+
+  <main class="project-ros">
+    
+    <!--00. Overview -->
+    <details id="overview" class="project-section" open>
+      <summary>00. Overview</summary>
+      <p>
+        In my previous project, I used ROS 2 to rotate the second joint of a
+        simulated UR10e by 30° and confirmed that it reached the commanded angle.
+      </p>
+
+      <p>
+        The part at the end of a robot arm that does the work, such as gripper, 
+        is called the <dfn>end effector</dfn>.
+        When robot picks up a part, it's important to know how moving the 
+        joint changes the end effector's position and orientation.
+      </p>
+
+      <p>
+        <dfn>Forward kinematics</dfn> uses the joint angles to calculate the end
+        effector's position and orientation relative to the robot's base.
+        In this project, I use Python to calculate the end effector's position
+        before and after moving the second joint.
+        I compare the results with the coordinates shown in PolyScope and
+        display both positions in RViz.
+      </p>
+
+    </details>
+
+
+    <!-- 01. System Setup  -->
+    <details id="setup" class="project-section" open>
+      <summary>01. System Setup</summary>
+      <p>
+        I run ROS 2 Jazzy on Ubuntu 24.04 and simulate a UR10e in URSim using Docker.
+        The Universal Robot 2 Driver connects ROS 2 to the simulated robot controller.
+      </p>
+
+      <ul>
+        <li><strong>Host OS:</strong> Ubuntu 24.04</li>
+        <li><strong>ROS distribution:</strong> ROS 2 Jazzy</li>
+        <li><strong>Robot model:</strong> UR10e</li>
+        <li><strong>Simulator:</strong> URSim 5.26.3 running in Docker</li>
+        <li><strong>Robot driver:</strong> Universal Robots ROS 2 Driver</li>
+        <li><strong>Forward Kinematics:</strong> Python</li>
+        <li><strong>TCP coordinates for comparison:</strong> PolyScope</li>
+        <li><strong>3D Visualization:</strong> RViz</li>
+      </ul>
+    </details>
+
+
+    <!-- 02. Validation Plan -->
+    <details id="planning" class="project-section" open>
+      <summary>02. Integration Plan</summary>
+      <ol>
+        <li>
+          Record all six joint angles from <code>/joint_states</code> a the
+          starting pose and again after rotating only the second joint by 30°.
+        </li>
+        <li>
+          Use forward kinematics in Python to calculate the tool center point(TCP)
+          coordinates for both poses.
+        </li>
+        <li>
+          Compare the calculated X, Y, and Z values with the values shown
+          in PolyScope, using the same base frame and TCP.
+        </li>
+        <li>
+          Display both calculated position in RViz to show where the TCP moved
+          relative to the robot's base.
+        </li>
+      </ol>
+    </details>
+
+    <!-- 03. Implementation-->
+ 
